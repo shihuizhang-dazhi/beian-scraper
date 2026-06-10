@@ -1,0 +1,356 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 480px;
+    min-height: 300px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    background: #f5f7fa;
+    color: #333;
+}
+
+.container {
+    padding: 16px;
+}
+
+.header {
+    text-align: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e8ecf0;
+    margin-bottom: 12px;
+}
+
+.header h1 {
+    font-size: 18px;
+    color: #1a1a1a;
+    font-weight: 600;
+}
+
+.subtitle {
+    font-size: 12px;
+    color: #8c939a;
+    margin-top: 4px;
+}
+
+.status-box {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.status-icon {
+    font-size: 24px;
+    margin-right: 10px;
+}
+
+.status-text {
+    display: flex;
+    flex-direction: column;
+}
+
+#status-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a1a1a;
+}
+
+.page-info {
+    font-size: 11px;
+    color: #8c939a;
+    margin-top: 2px;
+}
+
+.action-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex: 1;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.action-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+}
+
+.action-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.action-btn:not(:disabled):hover {
+    transform: translateY(-1px);
+}
+
+.action-btn:not(:disabled):active {
+    transform: translateY(0);
+}
+
+.action-icon {
+    font-size: 15px;
+}
+
+.action-label {
+    font-size: 13px;
+    line-height: 1;
+}
+
+.action-btn.primary {
+    background: linear-gradient(135deg, #1890ff, #096dd9);
+}
+.action-btn.primary:not(:disabled):hover {
+    box-shadow: 0 3px 10px rgba(24, 144, 255, 0.35);
+}
+
+.action-btn.green {
+    background: linear-gradient(135deg, #52c41a, #389e0d);
+}
+.action-btn.green:not(:disabled):hover {
+    box-shadow: 0 3px 10px rgba(82, 196, 26, 0.35);
+}
+
+.action-btn.orange {
+    background: linear-gradient(135deg, #fa8c16, #d46b08);
+}
+.action-btn.orange:not(:disabled):hover {
+    box-shadow: 0 3px 10px rgba(250, 140, 22, 0.35);
+}
+
+.action-btn.danger {
+    background: linear-gradient(135deg, #ff4d4f, #cf1322);
+}
+.action-btn.danger:not(:disabled):hover {
+    box-shadow: 0 3px 10px rgba(255, 77, 79, 0.35);
+}
+
+.data-preview {
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    margin-bottom: 12px;
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.preview-header h3 {
+    font-size: 14px;
+    color: #1a1a1a;
+}
+
+.data-count {
+    font-size: 12px;
+    color: #0084ff;
+    background: #e6f4ff;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.table-container {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+    border: 1px solid #e8ecf0;
+    border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #c1c7cf;
+    border-radius: 3px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #f5f7fa;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+
+th {
+    background: #f5f7fa;
+    padding: 6px 8px;
+    text-align: left;
+    font-weight: 600;
+    color: #5a6370;
+    position: sticky;
+    top: 0;
+    white-space: nowrap;
+    border-bottom: 1px solid #e8ecf0;
+}
+
+td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #f0f2f5;
+    white-space: nowrap;
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+tr:hover td {
+    background: #f5f7fa;
+}
+
+.export-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-export {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: #f5f7fa;
+    color: #333;
+    border: 1px solid #e8ecf0;
+    border-radius: 6px;
+    font-size: 12px;
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex: 1;
+}
+
+.btn-export:hover {
+    background: #e8ecf0;
+    border-color: #c1c7cf;
+}
+
+.footer {
+    text-align: center;
+    padding-top: 8px;
+    border-top: 1px solid #e8ecf0;
+}
+
+.footer p {
+    font-size: 11px;
+    color: #8c939a;
+}
+
+/* 本页导出面板 */
+.page-export-panel {
+    background: #fff;
+    border: 2px solid #fa8c16;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(250, 140, 22, 0.15);
+    animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.page-export-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #1a1a1a;
+}
+
+.page-export-header strong {
+    color: #fa8c16;
+    font-size: 16px;
+}
+
+.page-export-close {
+    cursor: pointer;
+    color: #8c939a;
+    font-size: 16px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.page-export-close:hover {
+    background: #f5f5f5;
+    color: #333;
+}
+
+.page-export-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-export-page-csv {
+    background: linear-gradient(135deg, #fa8c16, #d46b08);
+    color: #fff;
+    border: none;
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-export-page-csv:hover {
+    background: linear-gradient(135deg, #d46b08, #ad4e00);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(250, 140, 22, 0.3);
+}
+
+.btn-export-page-json {
+    background: #f5f7fa;
+    color: #333;
+    border: 1px solid #e8ecf0;
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-export-page-json:hover {
+    background: #e8ecf0;
+    border-color: #c1c7cf;
+}

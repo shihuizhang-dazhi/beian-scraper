@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天眼查备案抓取器</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 备案信息抓取器</h1>
+            <p class="subtitle">天眼查ICP备案数据导出工具</p>
+        </div>
+        
+        <div class="status-box">
+            <div class="status-icon">🔍</div>
+            <div class="status-text">
+                <span id="status-text">正在检测页面...</span>
+            </div>
+        </div>
+
+        <div class="action-row">
+            <button id="scrape-current" class="action-btn primary" disabled>
+                <span class="action-icon">📋</span>
+                <span class="action-label">抓取本页并累加</span>
+            </button>
+            <button id="go-next-page" class="action-btn green" disabled>
+                <span class="action-icon">➡️</span>
+                <span class="action-label">下一页</span>
+            </button>
+        </div>
+        <div class="action-row">
+            <button id="scrape-page-only" class="action-btn orange" disabled>
+                <span class="action-icon">📄</span>
+                <span class="action-label">仅导出本页</span>
+            </button>
+            <button id="clear-data" class="action-btn danger">
+                <span class="action-icon">🗑️</span>
+                <span class="action-label">清除数据</span>
+            </button>
+        </div>
+
+        <div class="data-preview" id="data-preview" style="display: none;">
+            <div class="preview-header">
+                <h3>已采集数据</h3>
+                <span id="data-count" class="data-count">0 条记录</span>
+            </div>
+            <div class="table-container">
+                <table id="data-table">
+                    <thead>
+                        <tr>
+                            <th>序号</th>
+                            <th>备案号</th>
+                            <th>主办单位</th>
+                            <th>域名</th>
+                            <th>审核时间</th>
+                        </tr>
+                    </thead>
+                    <tbody id="data-body">
+                    </tbody>
+                </table>
+            </div>
+            <div class="export-buttons">
+                <button id="export-csv" class="btn btn-export">
+                    <span class="btn-icon">📥</span>
+                    导出CSV
+                </button>
+                <button id="export-json" class="btn btn-export">
+                    <span class="btn-icon">📁</span>
+                    导出JSON
+                </button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>💡 每翻一页点击一次"抓取本页"，数据自动累加</p>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
